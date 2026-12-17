@@ -1,33 +1,31 @@
 [
   {
-    "repository": "PixelOS-Devices/android_device_xiaomi_peridot-miuicamera",
+    "repository": "amardikamahdi/android_device_xiaomi_peridot-miuicamera",
     "target_path": "device/xiaomi/peridot-miuicamera"
   },
   {
-    "repository": "LineageOS/android_hardware_xiaomi",
+    "repository": "amardikamahdi/android_hardware_xiaomi",
     "target_path": "hardware/xiaomi",
     "branch": "lineage-23.2"
   },
   {
-    "repository": "PixelOS-Devices/android_kernel_xiaomi_sm8635",
+    "repository": "amardikamahdi/android_kernel_xiaomi_sm8635",
     "target_path": "kernel/xiaomi/sm8635"
   },
   {
-    "repository": "PixelOS-Devices/android_kernel_xiaomi_sm8635-devicetrees",
+    "repository": "amardikamahdi/android_kernel_xiaomi_sm8635-devicetrees",
     "target_path": "kernel/xiaomi/sm8635-devicetrees"
   },
   {
-    "repository": "PixelOS-Devices/android_kernel_xiaomi_sm8635-modules",
+    "repository": "amardikamahdi/android_kernel_xiaomi_sm8635-modules",
     "target_path": "kernel/xiaomi/sm8635-modules"
   },
   {
-    "remote": "gitlab",
-    "repository": "NoPrincessHere/proprietary_vendor_xiaomi_peridot",
+    "repository": "amardikamahdi/proprietary_vendor_xiaomi_peridot",
     "target_path": "vendor/xiaomi/peridot"
   },
   {
-    "remote": "gitlab",
-    "repository": "NoPrincessHere/proprietary_vendor_xiaomi_peridot-miuicamera",
+    "repository": "amardikamahdi/proprietary_vendor_xiaomi_peridot-miuicamera",
     "target_path": "vendor/xiaomi/peridot-miuicamera"
   }
 ]
