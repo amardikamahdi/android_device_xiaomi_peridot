@@ -69,6 +69,7 @@
 
 # Keymint
 /vendor/bin/hw/android\.hardware\.authsecret-service\.nxp                          u:object_r:hal_authsecret_default_exec:s0
+/vendor/bin/hw/android\.hardware\.weaver2-service\.nxp                             u:object_r:vendor_hal_weaver_default_exec:s0
 
 # Mac Address
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
