@@ -15,10 +15,6 @@ PRODUCT_NO_CAMERA := true
 $(call inherit-product, vendor/custom/config/common_full_phone.mk)
 TARGET_SCREEN_WIDTH := 1080
 
-# Pre-compile Settings with speed filter on user builds
-PRODUCT_DEXPREOPT_SPEED_APPS += \
-    Settings
-
 # Inherit from peridot device
 $(call inherit-product, device/xiaomi/peridot/device.mk)
 
