@@ -6,7 +6,7 @@
   {
     "repository": "amardikamahdi/android_hardware_xiaomi",
     "target_path": "hardware/xiaomi",
-    "branch": "lineage-23.2"
+    "branch": "seventeen-qpr2"
   },
   {
     "repository": "amardikamahdi/android_kernel_xiaomi_sm8635",
