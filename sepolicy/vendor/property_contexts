@@ -50,6 +50,7 @@ ro.vendor.display.dither u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.dobly_dpu.enable u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.dolbyvision.support u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.dual_builtin_disp u:object_r:vendor_displayfeature_prop:s0
+ro.vendor.display.enable_unlock_insert_black_frame u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.expert_calib.enable u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.fod_monitor_default_fps u:object_r:vendor_displayfeature_prop:s0
 ro.vendor.display.framework_thermal_dimming u:object_r:vendor_displayfeature_prop:s0
