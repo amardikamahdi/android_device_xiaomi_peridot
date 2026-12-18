@@ -1,7 +1,6 @@
 cfg80211.ko
 mac80211.ko
 qca_cld3_qca6750.ko
-cnss2.ko
 icnss2.ko
 cnss_plat_ipc_qmi_svc.ko
 wlan_firmware_service.ko
@@ -49,7 +48,6 @@ smmu_proxy_dlkm.ko
 tz_log_dlkm.ko
 synx-driver.ko
 ipclite.ko
-ipclite_test.ko
 ubwcp.ko
 btpower.ko
 bt_fm_slim.ko
