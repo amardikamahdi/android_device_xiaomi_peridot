@@ -11,10 +11,17 @@
 #include <android-base/properties.h>
 #include <android-base/unique_fd.h>
 
+#include <bitset>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <fcntl.h>
+#include <fstream>
+#include <memory>
 #include <poll.h>
 #include <sys/ioctl.h>
-#include <fstream>
 #include <thread>
+#include <unistd.h>
 
 #include <display/drm/mi_disp.h>
 #include <linux/xiaomi_touch.h>

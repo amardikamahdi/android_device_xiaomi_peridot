@@ -10,9 +10,12 @@
 
 #include <android-base/logging.h>
 #include <android-base/unique_fd.h>
+#include <fcntl.h>
 #include <linux/xiaomi_touch.h>
 #include <poll.h>
+#include <string>
 #include <sys/ioctl.h>
+#include <vector>
 
 #include "SensorNotifierUtils.h"
 

@@ -10,8 +10,11 @@
 
 #include <android-base/logging.h>
 #include <android-base/unique_fd.h>
+#include <bitset>
 #include <display/drm/mi_disp.h>
+#include <fcntl.h>
 #include <poll.h>
+#include <string>
 #include <sys/ioctl.h>
 
 #include "SensorNotifierUtils.h"

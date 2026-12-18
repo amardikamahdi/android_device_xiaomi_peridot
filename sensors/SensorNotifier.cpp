@@ -9,6 +9,8 @@
 #include "SensorNotifier.h"
 
 #include <android-base/logging.h>
+#include <algorithm>
+#include <vector>
 
 using android::hardware::sensors::V1_0::SensorFlagBits;
 using android::hardware::sensors::V1_0::SensorInfo;

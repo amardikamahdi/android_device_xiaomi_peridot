@@ -8,6 +8,11 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <chrono>
+#include <cstdlib>
+#include <memory>
+#include <thread>
+#include <vector>
 
 #include "notifiers/AodNotifier.h"
 #include "notifiers/NonUiNotifier.h"

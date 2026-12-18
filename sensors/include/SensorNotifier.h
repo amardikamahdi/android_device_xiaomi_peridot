@@ -7,6 +7,8 @@
 #pragma once
 
 #include <android/frameworks/sensorservice/1.0/ISensorManager.h>
+#include <cstdint>
+#include <string>
 #include <thread>
 
 using android::sp;

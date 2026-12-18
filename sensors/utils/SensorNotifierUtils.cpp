@@ -9,6 +9,8 @@
 #include "SensorNotifierUtils.h"
 
 #include <android-base/logging.h>
+#include <cstdlib>
+#include <unistd.h>
 
 bool readBool(int fd) {
     char c;
