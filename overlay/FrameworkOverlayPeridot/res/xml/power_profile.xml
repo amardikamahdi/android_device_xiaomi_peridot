@@ -4,6 +4,10 @@
     <item name="screen.full.display0">356.11</item>
     <item name="bluetooth.active">10.13</item>
     <item name="bluetooth.on">0.27</item>
+    <item name="bluetooth.controller.idle">4</item>
+    <item name="bluetooth.controller.rx">18</item>
+    <item name="bluetooth.controller.tx">33</item>
+    <item name="bluetooth.controller.voltage">4000</item>
     <item name="wifi.on">0.22</item>
     <item name="wifi.active">473.65</item>
     <item name="wifi.scan">26.21</item>

@@ -48,9 +48,6 @@
     <!-- Wifi driver supports IEEE80211AX for softap -->
     <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
 
-    <!-- Wifi driver supports IEEE80211BE for softap -->
-    <bool name="config_wifiSoftapIeee80211beSupported">true</bool>
-
     <!-- Wifi driver supports IEEE80211AX single user beamformer for softap -->
     <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
 
@@ -74,11 +71,6 @@
     <!-- Configure wifi tcp buffersizes in the form:
          rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max -->
     <string name="config_wifi_tcp_buffers" translatable="false">524288,1048576,16777216,262144,524288,16777216</string>
-
-    <!-- Array describing scanning schedule in seconds when device is disconnected and screen is on -->
-    <integer-array name="config_wifiDisconnectedScanIntervalScheduleSec">
-        <item>20</item>
-    </integer-array>
 
     <!-- List of constants to indicate how many failures are needed to temporarily disable a network
     from auto-connect -->
@@ -125,11 +117,6 @@
          A value of -1 indicates no limit. If a max number is specified, then under-used configs will
          be deleted to make room for new configs.-->
     <integer name="config_wifiMaxNumWifiConfigurations">1000</integer>
-
-    <!-- Whether to allow Settings or SUW to create insecure Enterprise networks where server
-         certificate is not validated, by not specifying a Root CA certificate and/or server domain
-         name. It is STRONGLY RECOMMENDED to be set to false -->
-    <bool name="config_wifiAllowInsecureEnterpriseConfigurationsForSettingsAndSUW">true</bool>
 
     <!-- Indicates whether or not the WLAN driver supports the NL80211_CMD_REG_CHANGE or
          NL80211_CMD_WIPHY_REG_CHANGE events which indicate the current country code which is
