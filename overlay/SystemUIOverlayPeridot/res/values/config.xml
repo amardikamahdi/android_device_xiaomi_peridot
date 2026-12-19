@@ -21,4 +21,10 @@
     <!-- Preferred refresh rate at keyguard, if supported by the display. Overrides
          keyguardMaxRefreshRate. -->
     <integer name="config_keyguardRefreshRate">120</integer>
+
+    <!-- Whether to show the high temperature warning dialog -->
+    <integer name="config_showTemperatureWarning">1</integer>
+
+    <!-- Whether to show the USB port overheat alarm dialog -->
+    <integer name="config_showUsbPortAlarm">1</integer>
 </resources>
