@@ -1,0 +1,5 @@
+on boot
+    # Kernel hardening sysctls requiring system init (proc_security is denied to vendor_init)
+    write /proc/sys/kernel/dmesg_restrict 1
+    write /proc/sys/fs/protected_hardlinks 1
+    write /proc/sys/fs/protected_symlinks 1

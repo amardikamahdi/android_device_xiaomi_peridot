@@ -84,6 +84,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.peridot.system_ext.rc",
+    src: "etc/init.peridot.system_ext.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}
+
+prebuilt_etc {
     name: "init.qcom.rc",
     src: "etc/init.qcom.rc",
     sub_dir: "init/hw",

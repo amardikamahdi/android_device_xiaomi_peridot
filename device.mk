@@ -215,6 +215,7 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     init.peridot.rc \
+    init.peridot.system_ext.rc \
     init.qcom.rc \
     init.recovery.qcom.rc \
     init.target.rc
