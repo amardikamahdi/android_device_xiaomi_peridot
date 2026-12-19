@@ -733,4 +733,10 @@
 
     <!-- Enable Pixel Keyboard Vibration Intensity slider (pairs with GMS IntensitySupported=true) -->
     <bool name="config_keyboardVibrationSettingsSupported">true</bool>
+
+    <!-- Pin the default camera app in memory -->
+    <bool name="config_pinnerCameraApp">true</bool>
+
+    <!-- Enable Wide Color Gamut (WCG) mode -->
+    <bool name="config_enableWcgMode">true</bool>
 </resources>
