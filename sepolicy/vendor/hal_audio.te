@@ -6,7 +6,6 @@ allow hal_audio_default vendor_audio_prop:property_service set;
 allow hal_audio_default audio_socket:sock_file rw_file_perms;
 allow hal_audio_default sound_device:chr_file rw_file_perms;
 allow hal_audio_default sysfs:file rw_file_perms;
-allow hal_audio_default proc_sysrq:file { open write };
 allow hal_audio_default vendor_sysfs_battery_supply:dir search;
 allow hal_audio_default vendor_sysfs_battery_supply:file { getattr open read };
 unix_socket_connect(hal_audio_default, vendor_ssgtzd, init)
@@ -15,5 +14,4 @@ unix_socket_connect(hal_audio_default, property, vendor_vui_dmgr)
 unix_socket_connect(hal_audio_default, property, vendor_ssgtzd)
 unix_socket_connect(hal_audio_default, property, init)
 unix_socket_connect(hal_audio_default, property, hal_sensors_default)
-get_prop(hal_audio, vendor_audio_prop)
 get_prop(hal_audio, vendor_audio_prop)

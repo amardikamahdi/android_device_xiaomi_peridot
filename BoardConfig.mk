@@ -6,8 +6,6 @@
 
 DEVICE_PATH := device/xiaomi/peridot
 
-BUILD_BROKEN_DUP_RULES := true
-
 # A/B
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
@@ -169,8 +167,6 @@ TARGET_KERNEL_EXT_MODULES := \
     nxp/opensource/driver
 
 # Partitions
--include vendor/lineage/config/BoardConfigReservedSize.mk
-
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
@@ -226,6 +222,10 @@ ENABLE_VENDOR_RIL_SERVICE := true
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+
+# Touchscreen
+$(call soong_config_set,XIAOMI_TOUCH,HIGH_TOUCH_POLLING_PATH,/sys/devices/virtual/touch/touch_dev/bump_sample_rate)
 
 # Vendor security patch
 VENDOR_SECURITY_PATCH := 2026-11-01

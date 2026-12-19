@@ -140,8 +140,8 @@ on init
 
 on fs
     mkdir /dev/logfs 0771 system system
-    mount vfat /dev/block/bootdevice/by-name/logfs /dev/logfs noatime,nosuid,nodev,noexec umask=006,uid=1000,gid=1000
-    mount ext4 /dev/block/bootdevice/by-name/rescue /mnt/rescue noatime,nosuid,nodev,noexec
+    mount vfat /dev/block/bootdevice/by-name/logfs /dev/logfs noatime nosuid nodev noexec umask=006,uid=1000,gid=1000
+    mount ext4 /dev/block/bootdevice/by-name/rescue /mnt/rescue noatime nosuid nodev noexec
     restorecon_recursive /mnt/rescue
     # add Audio_DataWhale
     chmod 0666 /dev/xlog
