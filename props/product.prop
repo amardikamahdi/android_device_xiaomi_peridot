@@ -26,3 +26,12 @@ bluetooth.profile.vcp.controller.enabled=false
 
 # Media
 media.stagefright.audio.deep=true
+
+# ART / dex2oat (keep Prime cpu7 free for UI during app installs; throttle idle bg dexopt)
+dalvik.vm.boot-dex2oat-threads=8
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6
+dalvik.vm.restore-dex2oat-threads=6
+dalvik.vm.restore-dex2oat-cpu-set=0,1,2,3,4,5,6
+dalvik.vm.background-dex2oat-threads=4
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
