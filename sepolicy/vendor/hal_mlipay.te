@@ -3,10 +3,8 @@ type hal_mlipay_default_exec, exec_type, file_type, vendor_file_type;
 type hal_mlipay_service, hal_service_type, protected_service, service_manager_type;
 
 allow hal_mlipay_client hal_mlipay_server:binder { call transfer };
-allow hal_mlipay_client hal_mlipay_server:binder transfer;
 allow hal_mlipay_client hal_mlipay_server:fd *;
 allow hal_mlipay_client hal_mlipay_service:service_manager find;
-allow hal_mlipay_server hal_mlipay_client:binder transfer;
 allow hal_mlipay_server hal_mlipay_client:binder { call transfer };
 allow hal_mlipay_server hal_mlipay_client:fd *;
 allow hal_mlipay_server servicemanager:binder { call transfer };
