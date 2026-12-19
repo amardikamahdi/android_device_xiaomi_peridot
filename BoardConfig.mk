@@ -246,6 +246,10 @@ endif
 ifeq ($(WITH_AVB),false)
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 endif
+
+ifneq (,$(wildcard vendor/xiaomi/peridot/radio/countrycode.img))
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image vendor/xiaomi/peridot/radio/countrycode.img
+endif
 BOARD_AVB_ALGORITHM := $(PERIDOT_AVB_ALGORITHM)
 BOARD_AVB_KEY_PATH := $(PERIDOT_AVB_KEY_PATH)
 BOARD_AVB_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
