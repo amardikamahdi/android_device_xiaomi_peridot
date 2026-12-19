@@ -1611,7 +1611,6 @@ vendor/bin/xtra-daemon
 vendor/bin/xtwifi-client
 vendor/etc/apdr.conf
 vendor/etc/batching.conf
-vendor/etc/gps.conf
 vendor/etc/gps_diag.cfg
 vendor/etc/init/loc-launcher.rc
 vendor/etc/lowi.conf
@@ -1801,8 +1800,6 @@ vendor/lib64/libesesbprovision.so
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk_platform.so
 
 # NFC
-odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
-odm/etc/libnfc-nxp.conf:vendor/etc/libnfc-nxp.conf
 odm/etc/libnfc-nxp_RF.conf:vendor/libnfc-nxp_RF.conf
 vendor/lib64/libsn220u_fw.so
 
@@ -1909,7 +1906,6 @@ vendor/bin/qmipriod
 vendor/bin/qrtr-cfg
 vendor/bin/qrtr-lookup
 vendor/bin/qrtr-ns
-vendor/etc/init/qmipriod.debug.rc
 vendor/etc/init/qmipriod.rc
 vendor/etc/sec_config
 vendor/etc/seccomp_policy/qti-systemd.policy
@@ -2475,7 +2471,6 @@ vendor/lib64/vendor.qti.hardware.trustedui-V1-ndk.so
 
 # VPP
 vendor/bin/hw/qconfigservice
-vendor/bin/qconfigfunctest
 vendor/bin/vppservice
 vendor/etc/configstore/vpp.configstore.xml
 vendor/etc/init/qconfig.rc
