@@ -19,6 +19,38 @@
             <nits>2400.0</nits>
         </point>
     </screenBrightnessMap>
+    <thermalThrottling>
+        <brightnessThrottlingMap id="default">
+            <brightnessThrottlingPoint>
+                <thermalStatus>severe</thermalStatus>
+                <brightness>0.499938</brightness>
+            </brightnessThrottlingPoint>
+            <brightnessThrottlingPoint>
+                <thermalStatus>critical</thermalStatus>
+                <brightness>0.35</brightness>
+            </brightnessThrottlingPoint>
+            <brightnessThrottlingPoint>
+                <thermalStatus>emergency</thermalStatus>
+                <brightness>0.20</brightness>
+            </brightnessThrottlingPoint>
+        </brightnessThrottlingMap>
+        <refreshRateThrottlingMap id="default">
+            <refreshRateThrottlingPoint>
+                <thermalStatus>critical</thermalStatus>
+                <refreshRateRange>
+                    <minimum>0</minimum>
+                    <maximum>60</maximum>
+                </refreshRateRange>
+            </refreshRateThrottlingPoint>
+            <refreshRateThrottlingPoint>
+                <thermalStatus>emergency</thermalStatus>
+                <refreshRateRange>
+                    <minimum>0</minimum>
+                    <maximum>60</maximum>
+                </refreshRateRange>
+            </refreshRateThrottlingPoint>
+        </refreshRateThrottlingMap>
+    </thermalThrottling>
     <!-- root node for HBM-->
     <highBrightnessMode enabled="true">
         <!-- Transition point brightness from normal to HBM mode -->
@@ -36,8 +68,6 @@
             <minimum>0</minimum>
             <maximum>0</maximum>
         </refreshRate> -->
-        <!-- Thermal limitation for HBM -->
-        <thermalStatusLimit>critical</thermalStatusLimit>
         <!-- Low power mode limitation for HBM -->
         <allowInLowPowerMode>false</allowInLowPowerMode>
         <minimumHdrPercentOfScreen>0.5</minimumHdrPercentOfScreen>
