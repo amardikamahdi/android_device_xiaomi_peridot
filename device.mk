@@ -142,6 +142,9 @@ $(foreach display_id, 4630947195234848131 4630947033261136259 463094654558005517
         $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_$(display_id).xml \
     ))
 
+PRODUCT_COPY_FILES += \
+    hardware/qcom-caf/sm8650/display/config/perf_hint_threshold.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display/perf_hint_threshold.xml
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey

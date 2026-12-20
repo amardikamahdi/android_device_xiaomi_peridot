@@ -7,6 +7,9 @@
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
 
+    <!-- Doze: check proximity sensor before pulsing on double tap -->
+    <bool name="doze_double_tap_proximity_check">true</bool>
+
     <!-- Override value to use for proximity sensor.  -->
     <string name="proximity_sensor_type" translatable="false">xiaomi.sensor.oem_pocket</string>
 

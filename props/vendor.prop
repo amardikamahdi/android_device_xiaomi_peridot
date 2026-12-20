@@ -79,6 +79,7 @@ debug.sf.early.app.duration=13666666
 debug.sf.early.sf.duration=12333333
 debug.sf.earlyGl.app.duration=13666666
 debug.sf.earlyGl.sf.duration=12333333
+debug.sf.enable_adpf_cpu_hint=true
 debug.sf.frame_rate_multiple_threshold=120
 debug.sf.late.app.duration=13666666
 debug.sf.late.sf.duration=12333333
@@ -168,6 +169,7 @@ ro.vendor.radio.build_profile=miui
 ro.vendor.radio.build_region=global
 
 # Sensors
+persist.vendor.sensors.enable.mag_filter=true
 ro.vendor.sensors.xiaomi.double_tap=true
 ro.vendor.sensors.xiaomi.single_tap=true
 ro.vendor.sensors.xiaomi.udfps=true
