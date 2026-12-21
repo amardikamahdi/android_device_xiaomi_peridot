@@ -10,3 +10,6 @@ allow hal_power_default appdomain:process { getsched setsched };
 allow hal_power_default surfaceflinger:process setsched;
 allow hal_power_default hal_graphics_composer_default:process setsched;
 allow hal_power_default system_server:process setsched;
+
+# Allow PowerHAL to hold /dev/cpu_dma_latency PM QoS fd
+allow hal_power_default vendor_latency_device:chr_file rw_file_perms;
