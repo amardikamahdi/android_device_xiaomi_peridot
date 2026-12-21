@@ -1,0 +1,5 @@
+# Diag (userdebug/eng only)
+vendor/bin/diag-router
+vendor/bin/vendor.qti.diag.sh
+vendor/etc/init/vendor.qti.diag_userdebug.rc
+vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml

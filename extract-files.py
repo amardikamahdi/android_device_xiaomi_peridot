@@ -327,6 +327,17 @@ blob_fixups: blob_fixups_user_type = {
     ),
     'vendor/etc/clstc_config_library.xml': blob_fixup()
         .regex_replace(r'<library>\s*<name>libdolbyclstc[\s\S]*?</library>', ''),
+    'vendor/etc/init/hw/init.qti.kernel.rc': blob_fixup()
+        .regex_replace(r'import /vendor/etc/init/hw/init\.qti\.kernel\.test\.rc\n', '')
+        .regex_replace(r'    start vendor-early_eth\n', '')
+        .regex_replace(r'service kernel-boot /vendor/bin/sh /vendor/bin/init\.qti\.kernel\.sh[\s\S]*?oneshot\n\n', '')
+        .regex_replace(r'    start kernel-boot\n', '')
+        .regex_replace(r'service vendor\.msm_irqbalance /vendor/bin/msm_irqbalance[^\n]*\n[\s\S]*?disabled\n\n', '')
+        .regex_replace(r'\nservice vendor-early_eth /vendor/bin/sh /vendor/bin/early_eth\.sh[\s\S]*?timeout_period \d+\n', ''),
+    'vendor/etc/init/libxiaomi_qcril.rc': blob_fixup()
+        .regex_replace(r'on early-boot\n\s*#exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init\.xiaomi\.modem\.sh\n\n', '')
+        .regex_replace(r'service xiaomi_modem_sh /vendor/bin/init\.xiaomi\.modem\.sh[\s\S]*?oneshot\n\n', '')
+        .regex_replace(r'service xiaomi_modem_cust_sh /vendor/bin/init\.xiaomi\.modem\.cust\.sh[\s\S]*?oneshot\n\n', ''),
     'vendor/etc/init/qcrilNrd.rc': blob_fixup()
         .regex_replace(r'\n?# MIUI ADD: Telephony_CallEnhance[\s\S]*?# END Telephony_CallEnhance\n?', ''),
     (
@@ -381,6 +392,9 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
     add_firmware_proprietary_file=True,
+)
+module.add_proprietary_file('proprietary-files-debug.txt').add_copy_files_guard(
+    'TARGET_BUILD_VARIANT', 'user', invert=True
 )
 
 if __name__ == '__main__':
