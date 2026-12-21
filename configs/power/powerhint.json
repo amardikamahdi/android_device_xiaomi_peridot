@@ -78,9 +78,9 @@
             "Name": "sysKernelMsmPerformanceParametersCpuMaxFreq",
             "Path": "/sys/kernel/msm_performance/parameters/cpu_max_freq",
             "Values": [
-                "0:1344000 1:1344000 2:1344000 3:1497600 4:1497600 5:1497600 6:1497600 7:1651200",
                 "0:1593600 1:1593600 2:1593600 3:1920000 4:1920000 5:1920000 6:1920000 7:2150400",
                 "0:2016000 1:2016000 2:2016000 3:2803200 4:2803200 5:2803200 6:2803200 7:3014400",
+                "0:1344000 1:1344000 2:1344000 3:1497600 4:1497600 5:1497600 6:1497600 7:1651200",
                 "0:9999999 1:9999999 2:9999999 3:9999999 4:9999999 5:9999999 6:9999999 7:9999999"
             ],
             "DefaultIndex": 3,
@@ -190,7 +190,8 @@
             "Name": "sysDevicesSystemCpuCpu3CpufreqWaltPl",
             "Path": "/sys/devices/system/cpu/cpu3/cpufreq/walt/pl",
             "Values": [
-                "0"
+                "0",
+                "1"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -199,7 +200,18 @@
             "Name": "sysDevicesSystemCpuCpu0CpufreqWaltPl",
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/walt/pl",
             "Values": [
-                "0"
+                "0",
+                "1"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "sysDevicesSystemCpuCpu7CpufreqWaltPl",
+            "Path": "/sys/devices/system/cpu/cpu7/cpufreq/walt/pl",
+            "Values": [
+                "0",
+                "1"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -323,6 +335,36 @@
             ],
             "DefaultIndex": 2,
             "ResetOnInit": true
+        },
+        {
+            "Name": "procSysWaltSchedRavgWindowNrTicks",
+            "Path": "/proc/sys/walt/sched_ravg_window_nr_ticks",
+            "Values": [
+                "2",
+                "5"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "procSysWaltLowLatencyTaskThreshold",
+            "Path": "/proc/sys/walt/walt_low_latency_task_threshold",
+            "Values": [
+                "100",
+                "325"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "kgslTouchWake",
+            "Path": "/sys/class/kgsl/kgsl-3d0/touch_wake",
+            "Values": [
+                "1",
+                "0"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": false
         }
     ],
     "Actions": [
@@ -841,6 +883,162 @@
             "Node": "GPUMinFreq",
             "Value": "500000000",
             "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "procSysWaltSchedRavgWindowNrTicks",
+            "Value": "2",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "procSysWaltLowLatencyTaskThreshold",
+            "Value": "100",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuCpu0CpufreqWaltPl",
+            "Value": "1",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuCpu3CpufreqWaltPl",
+            "Value": "1",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuCpu7CpufreqWaltPl",
+            "Value": "1",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
+            "Value": "0:1593600 1:1593600 2:1593600 3:1708800 4:1708800 5:1708800 6:1708800 7:1766400",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "procSysWaltSchedBoost",
+            "Value": "1",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuCpu3CoreCtlEnable",
+            "Value": "0",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuCpu7CoreCtlEnable",
+            "Value": "0",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "sysDevicesSystemCpuBusDcvsDdr24091000QcomBwmonDdrMinFreq",
+            "Value": "681000",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "kgslTouchWake",
+            "Value": "1",
+            "Duration": 200
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
+            "Value": "0:1593600 1:1593600 2:1593600 3:1708800 4:1708800 5:1708800 6:1708800 7:1766400",
+            "Duration": 300
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "procSysWaltSchedBoost",
+            "Value": "2",
+            "Duration": 300
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "sysDevicesSystemCpuCpu3CoreCtlEnable",
+            "Value": "0",
+            "Duration": 300
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "sysDevicesSystemCpuCpu7CoreCtlEnable",
+            "Value": "0",
+            "Duration": 300
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "kgslTouchWake",
+            "Value": "1",
+            "Duration": 200
+        },
+        {
+            "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",
+            "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
+            "Value": "0:1593600 1:1593600 2:1593600 3:1708800 4:1708800 5:1708800 6:1708800 7:1766400",
+            "Duration": 150
+        },
+        {
+            "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",
+            "Node": "sysDevicesSystemCpuCpu3CoreCtlEnable",
+            "Value": "0",
+            "Duration": 150
+        },
+        {
+            "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",
+            "Node": "sysDevicesSystemCpuCpu7CoreCtlEnable",
+            "Value": "0",
+            "Duration": 150
+        },
+        {
+            "PowerHint": "PER_ADPF_SESSION_FIRST_FRAME",
+            "Node": "kgslTouchWake",
+            "Value": "1",
+            "Duration": 150
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
+            "Value": "0:1593600 1:1593600 2:1593600 3:1708800 4:1708800 5:1708800 6:1708800 7:1766400",
+            "Duration": 500
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "procSysWaltSchedBoost",
+            "Value": "1",
+            "Duration": 500
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "sysDevicesSystemCpuBusDcvsDdr24091000QcomBwmonDdrMinFreq",
+            "Value": "681000",
+            "Duration": 500
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "sysDevicesSystemCpuCpu3CoreCtlEnable",
+            "Value": "0",
+            "Duration": 500
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "sysDevicesSystemCpuCpu7CoreCtlEnable",
+            "Value": "0",
+            "Duration": 500
+        },
+        {
+            "PowerHint": "ALL_ADPF_SESSIONS_FIRST_FRAME",
+            "Node": "kgslTouchWake",
+            "Value": "1",
+            "Duration": 200
         }
     ],
     "AdpfConfig": [
