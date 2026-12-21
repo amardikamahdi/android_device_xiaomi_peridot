@@ -7,7 +7,7 @@
           package="com.android.settingsproviders.peridot.redmi">
     <overlay android:targetPackage="com.android.providers.settings"
              android:isStatic="true"
-             android:priority="851"
+             android:priority="852"
              android:requiredSystemPropertyName="ro.boot.hwc"
              android:requiredSystemPropertyValue="CN" />
 </manifest>

@@ -5,8 +5,7 @@ on boot
     write /proc/sys/fs/protected_symlinks 1
 
 on property:sys.boot_completed=1
-    # Network and scheduler uclamp tuning (requires core init context)
-    write /proc/sys/net/ipv4/tcp_mtu_probing 1
+    # Scheduler uclamp tuning (requires core init context)
     write /dev/cpuctl/top-app/cpu.uclamp.min 10
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/foreground/cpu.uclamp.min 1

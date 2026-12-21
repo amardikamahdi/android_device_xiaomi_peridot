@@ -23,7 +23,6 @@ bluetooth.profile.mcp.server.enabled=false
 bluetooth.profile.opp.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.vcp.controller.enabled=false
-persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
 
 # Media
 media.stagefright.audio.deep=true

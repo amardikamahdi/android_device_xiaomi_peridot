@@ -239,6 +239,9 @@ ifneq (,$(wildcard $(AVB_CUSTOM_KEY_PATH)))
 PERIDOT_AVB_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
 PERIDOT_AVB_ALGORITHM := $(or $(AVB_CUSTOM_ALGORITHM),SHA256_RSA2048)
 else
+ifeq ($(WITH_AVB),true)
+$(warning WITH_AVB=true but AVB_CUSTOM_KEY_PATH is unset or missing; falling back to AOSP testkey_rsa2048.pem)
+endif
 PERIDOT_AVB_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 PERIDOT_AVB_ALGORITHM := SHA256_RSA2048
 endif
@@ -249,6 +252,8 @@ endif
 
 ifneq (,$(wildcard vendor/xiaomi/peridot/radio/countrycode.img))
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image vendor/xiaomi/peridot/radio/countrycode.img
+else ifeq ($(WITH_AVB),true)
+$(error WITH_AVB=true requires vendor/xiaomi/peridot/radio/countrycode.img for Xiaomi SM8635 ABL vbmeta verification)
 endif
 BOARD_AVB_ALGORITHM := $(PERIDOT_AVB_ALGORITHM)
 BOARD_AVB_KEY_PATH := $(PERIDOT_AVB_KEY_PATH)
