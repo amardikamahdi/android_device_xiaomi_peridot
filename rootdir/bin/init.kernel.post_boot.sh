@@ -31,20 +31,23 @@
 #=============================================================================
 
 function configure_zram_parameters() {
-	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-	MemTotal=${MemTotalStr:16:8}
-
-	low_ram=`getprop ro.config.low_ram`
-
+	MemTotal=0
+	while read -r key val _; do
+		[ "$key" = "MemTotal:" ] && MemTotal="$val" && break
+	done < /proc/meminfo
 
 	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
 	diskSizeUnit=M
-	# Zram disk - 75%
-	let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
+	# Match HyperOS 12GB ZRAM on >=12GB RAM variants (>9 GiB MemTotal); 75% capped at 6GB below
+	if [ "$MemTotal" -ge 9437184 ]; then
+		let zRamSizeMB=12288
+	else
+		let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
 
-	# use MB avoid 32 bit overflow
-	if [ $zRamSizeMB -gt 6144 ]; then
-		let zRamSizeMB=6144
+		# use MB avoid 32 bit overflow
+		if [ $zRamSizeMB -gt 6144 ]; then
+			let zRamSizeMB=6144
+		fi
 	fi
 
 	# Enable lz4 zram compression
@@ -71,20 +74,13 @@ function configure_zram_parameters() {
 }
 
 function configure_read_ahead_kb_values() {
-	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-	MemTotal=${MemTotalStr:16:8}
-
 	dmpts=$(ls /sys/block/*/queue/read_ahead_kb | grep -e dm -e mmc -e sd)
 	# dmpts holds below read_ahead_kb nodes if exists:
 	# /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
 	# /sys/block/sda/queue/read_ahead_kb to /sys/block/sdh/queue/read_ahead_kb
 
 	# Set 128 for all targets.
-	if [ $MemTotal -le 4194304 ]; then
-		ra_kb=128
-	else
-		ra_kb=128
-	fi
+	ra_kb=128
 	if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
 		echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
 	fi

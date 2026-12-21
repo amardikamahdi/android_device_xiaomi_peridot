@@ -60,8 +60,8 @@ if [ -d /proc/sys/walt ]; then
 	echo 60 > /sys/devices/system/cpu/cpu3/core_ctl/busy_up_thres
 	echo 30 > /sys/devices/system/cpu/cpu3/core_ctl/busy_down_thres
 	echo 100 > /sys/devices/system/cpu/cpu3/core_ctl/offline_delay_ms
-	echo 3 > /sys/devices/system/cpu/cpu3/core_ctl/task_thres
-	echo 0 0 0 > /sys/devices/system/cpu/cpu3/core_ctl/not_preferred
+	echo 4 > /sys/devices/system/cpu/cpu3/core_ctl/task_thres
+	echo 0 0 0 0 > /sys/devices/system/cpu/cpu3/core_ctl/not_preferred
 	echo 0xF8 > /sys/devices/system/cpu/cpu3/core_ctl/nrrun_cpu_mask
 	echo 0x07 > /sys/devices/system/cpu/cpu3/core_ctl/nrrun_cpu_misfit_mask
 	echo 0x00 > /sys/devices/system/cpu/cpu3/core_ctl/assist_cpu_mask

@@ -701,6 +701,7 @@
     <bool name="config_pinnerCameraApp">true</bool>
     <string-array name="device_configs_override" translatable="false">
         <item>runtime_native_boot/pin_camera=true</item>
+        <item>activity_manager/use_compaction=false</item>
     </string-array>
 
     <!-- Enable Wide Color Gamut (WCG) mode -->
