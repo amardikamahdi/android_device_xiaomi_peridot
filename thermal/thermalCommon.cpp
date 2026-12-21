@@ -118,7 +118,9 @@ static std::unordered_map<std::string, cdevType> cdev_map = {
 	{"panel0-backlight", cdevType::DISPLAY},
 };
 
-ThermalCommon::ThermalCommon()
+ThermalCommon::ThermalCommon():
+	pollingMode(false),
+	exitMode(false)
 {
 	LOG(DEBUG) << "Entering " << __func__;
 	ncpus = (int)sysconf(_SC_NPROCESSORS_CONF);
@@ -127,6 +129,8 @@ ThermalCommon::ThermalCommon()
 }
 
 ThermalCommon::ThermalCommon(const virtualCB &inp_cb):
+	pollingMode(false),
+	exitMode(false),
 	cb(inp_cb)
 {
 	LOG(DEBUG) << "Entering " << __func__;
@@ -138,7 +142,8 @@ ThermalCommon::ThermalCommon(const virtualCB &inp_cb):
 ThermalCommon::~ThermalCommon()
 {
 	exitMode = true;
-	virtualThread.join();
+	if (virtualThread.joinable())
+		virtualThread.join();
 }
 
 static int writeToFile(std::string_view path, std::string data)

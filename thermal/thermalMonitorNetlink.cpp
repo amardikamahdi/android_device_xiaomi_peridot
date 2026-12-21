@@ -81,25 +81,33 @@ ThermalMonitor::ThermalMonitor(const eventMonCB &inp_event_cb,
 				const eventMonitorCB &inp_sample_cb,
 				const eventCreateMonitorCB &inp_event_create_cb,
 				const eventMonitorCB &inp_event_cdev_cb):
+	event_soc(nullptr),
+	sample_soc(nullptr),
 	event_group(-1),
 	sample_group(-1),
+	monitor_shutdown(false),
 	event_cb(inp_event_cb),
 	sample_cb(inp_sample_cb),
 	event_create_cb(inp_event_create_cb),
 	cdev_cb(inp_event_cdev_cb)
 {
-	monitor_shutdown = false;
 }
 
 ThermalMonitor::~ThermalMonitor()
 {
 	monitor_shutdown = true;
-	event_th.join();
-	sample_th.join();
-	if (sample_soc)
+	if (event_th.joinable())
+		event_th.join();
+	if (sample_th.joinable())
+		sample_th.join();
+	if (sample_soc) {
 		nl_socket_free(sample_soc);
-	if (event_soc)
+		sample_soc = nullptr;
+	}
+	if (event_soc) {
 		nl_socket_free(event_soc);
+		event_soc = nullptr;
+	}
 }
 
 int ThermalMonitor::event_parse(struct nl_msg *n, void *data)
@@ -304,8 +312,13 @@ void ThermalMonitor::start()
 		sample_soc = nullptr;
 		return;
 	}
-	if (fetch_group_id())
+	if (fetch_group_id()) {
+		nl_socket_free(sample_soc);
+		nl_socket_free(event_soc);
+		event_soc = nullptr;
+		sample_soc = nullptr;
 		return;
+	}
 	LOG(DEBUG) << "Netlink connection established.\n";
 	nl_socket_disable_seq_check(sample_soc);
 	nl_socket_modify_cb(sample_soc, NL_CB_VALID, NL_CB_CUSTOM,
